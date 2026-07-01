@@ -1,0 +1,7 @@
+<view class="card">
+  <image src="{{coverUrl}}" mode="aspectFill" class="cover" />
+  <view class="info">
+    <text class="title">{{title}}</text>
+    <text class="like">❤ {{likeNum}}</text>
+  </view>
+</view>

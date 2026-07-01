@@ -1,0 +1,56 @@
+<view class="home-container">
+  <!-- 顶部标题 -->
+  <view class="top-bar">
+    <text class="logo">🎬 趣享</text>
+    <view class="top-actions">
+      <text class="top-icon" bindtap="onSearch">🔍</text>
+    </view>
+  </view>
+
+  <!-- 视频轮播 -->
+  <swiper class="video-swiper" vertical="true" 
+          current="{{currentIndex}}" 
+          bindchange="swiperChange"
+          circular="false">
+    <swiper-item wx:for="{{videoList}}" wx:key="_id">
+      <view class="video-wrapper">
+        <video id="video-{{index}}" 
+               class="video-player"
+               src="{{item.videoUrl}}" 
+               poster="{{item.coverUrl}}"
+               object-fit="cover"
+               show-center-play-btn="{{false}}"
+               autoplay="{{index === currentIndex}}"
+               muted="{{false}}"
+               bindplay="onVideoPlay"
+               bindpause="onVideoPause"
+               binderror="onVideoError">
+        </video>
+        <!-- 底部信息区 -->
+        <view class="video-info">
+          <view class="title">{{item.title}}</view>
+          <view class="content">{{item.content}}</view>
+          <view class="author" bindtap="goProfile" data-userid="{{item.userId}}">
+            @{{item.nickName || '匿名用户'}}
+          </view>
+        </view>
+        <!-- 右侧操作按钮 -->
+        <view class="actions">
+          <view class="action-item" bindtap="toggleLike" data-id="{{item._id}}">
+            <text style="font-size:52rpx; line-height:1.2; display:block; text-align:center;">{{item.isLiked ? '❤️' : '🤍'}}</text>
+            <text style="font-size:24rpx; color:#fff; display:block; text-align:center;">{{item.likeNum || 0}}</text>
+          </view>
+          <view class="action-item" bindtap="goComment" data-id="{{item._id}}">
+            <text style="font-size:52rpx; line-height:1.2; display:block; text-align:center;">💬</text>
+            <text style="font-size:24rpx; color:#fff; display:block; text-align:center;">{{item.commentCount || 0}}</text>
+          </view>
+          <view class="action-item" bindtap="shareVideo" data-id="{{item._id}}">
+            <text style="font-size:52rpx; line-height:1.2; display:block; text-align:center;">↗️</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  <!-- 加载更多提示 -->
+  <view class="loading-tip" wx:if="{{!hasMore && videoList.length > 0}}">没有更多啦～</view>
+</view>

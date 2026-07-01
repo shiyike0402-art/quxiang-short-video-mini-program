@@ -1,0 +1,24 @@
+<view class="my-likes-page">
+  <view class="header-stats">
+    <text class="stats-title">❤️ 我的点赞</text>
+    <text class="stats-count">共 {{likeList.length}} 个赞</text>
+  </view>
+
+  <view class="likes-list">
+    <view class="like-item" wx:for="{{likeList}}" wx:key="_id">
+      <image class="like-cover" src="{{item.coverUrl || 'https://picsum.photos/400/300?random=' + index}}" mode="aspectFill" />
+      <view class="like-info">
+        <text class="like-title">{{item.title || '无标题'}}</text>
+        <text class="like-author">@{{item.author || '匿名'}}</text>
+        <view class="like-stats">
+          <text class="like-count">❤️ {{item.likeNum || 0}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{likeList.length === 0}}" class="empty-state">
+      <text class="empty-icon">💔</text>
+      <text class="empty-text">还没有点赞</text>
+      <text class="empty-hint">去首页给你喜欢的视频点赞吧</text>
+    </view>
+  </view>
+</view>

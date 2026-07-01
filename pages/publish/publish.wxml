@@ -1,0 +1,124 @@
+<view class="publish-page">
+  <!-- ===== 顶部标题 ===== -->
+  <view class="page-header">
+    <text class="page-title">📤 发布视频</text>
+    <text class="page-subtitle">分享你的精彩瞬间</text>
+  </view>
+
+  <!-- ===== 表单 ===== -->
+  <form bindsubmit="submitForm" report-submit class="publish-form">
+    
+    <!-- 视频预览区域 -->
+    <view class="video-preview-area" bindtap="chooseVideo">
+      <view wx:if="{{videoTempPath}}" class="video-preview">
+        <video src="{{videoTempPath}}" class="preview-video" object-fit="cover" muted autoplay loop />
+        <view class="video-overlay">
+          <text class="video-status">✅ 已选择视频</text>
+          <text class="video-tip">点击重新选择</text>
+        </view>
+      </view>
+      <view wx:else class="video-upload-box">
+        <text class="upload-icon">🎬</text>
+        <text class="upload-text">点击选择视频</text>
+        <text class="upload-hint">支持 MP4 格式，建议 30 秒以内</text>
+      </view>
+    </view>
+
+    <!-- 标题输入 -->
+    <view class="form-group">
+      <view class="form-label">
+        <text class="label-icon">📝</text>
+        <text class="label-text">视频标题</text>
+        <text class="label-required">*</text>
+      </view>
+      <input class="form-input" 
+             name="title" 
+             placeholder="给视频起一个吸引人的标题" 
+             placeholder-class="placeholder-style"
+             maxlength="20" />
+      <text class="input-count">{{titleCount || 0}}/20</text>
+    </view>
+
+    <!-- 简介输入 -->
+    <view class="form-group">
+      <view class="form-label">
+        <text class="label-icon">📄</text>
+        <text class="label-text">视频简介</text>
+      </view>
+      <textarea class="form-textarea" 
+                name="content" 
+                placeholder="描述一下视频内容，让更多人了解..." 
+                placeholder-class="placeholder-style"
+                maxlength="200"
+                bindinput="onContentInput" />
+      <text class="input-count">{{contentCount || 0}}/200</text>
+    </view>
+
+    <!-- 分类选择 -->
+    <view class="form-group">
+      <view class="form-label">
+        <text class="label-icon">🏷️</text>
+        <text class="label-text">视频分类</text>
+        <text class="label-required">*</text>
+      </view>
+      <picker mode="selector" range="{{categories}}" range-key="name" bindchange="pickerChange">
+        <view class="picker-display">
+          <text class="picker-icon">{{selectedCategoryIcon || '📂'}}</text>
+          <text class="picker-text">{{selectedCategory || '请选择分类'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+      <input name="category" value="{{selectedValue}}" hidden />
+    </view>
+
+    <!-- 封面图 -->
+    <view class="form-group">
+      <view class="form-label">
+        <text class="label-icon">🖼️</text>
+        <text class="label-text">视频封面</text>
+        <text class="label-hint">（选填）</text>
+      </view>
+      <view class="cover-area" bindtap="chooseCover">
+        <view wx:if="{{coverTempPath}}" class="cover-preview">
+          <image src="{{coverTempPath}}" mode="aspectFill" class="cover-img" />
+          <view class="cover-overlay">
+            <text class="cover-status">✅ 已选择封面</text>
+          </view>
+        </view>
+        <view wx:else class="cover-upload-box">
+          <text class="cover-icon">🖼️</text>
+          <text class="cover-text">点击选择封面图</text>
+          <text class="cover-hint">建议 16:9 比例</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签（可选） -->
+    <view class="form-group">
+      <view class="form-label">
+        <text class="label-icon">🏷️</text>
+        <text class="label-text">添加标签</text>
+        <text class="label-hint">（选填，最多3个）</text>
+      </view>
+      <view class="tags-area">
+        <view class="tag-item" wx:for="{{tagList}}" wx:key="index">
+          <text class="tag-text">#{{item}}</text>
+          <text class="tag-close" bindtap="removeTag" data-index="{{index}}">✕</text>
+        </view>
+        <input class="tag-input" 
+               placeholder="输入标签，按回车添加" 
+               bindconfirm="addTag"
+               bindinput="onTagInput"
+               value="{{tagInputValue}}" />
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="submit-area">
+      <button class="submit-btn" form-type="submit" loading="{{submitting}}" disabled="{{submitting}}">
+        {{submitting ? '发布中...' : '🚀 发布视频'}}
+      </button>
+    </view>
+
+  </form>
+</view>

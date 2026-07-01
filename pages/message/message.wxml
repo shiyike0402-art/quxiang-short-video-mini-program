@@ -1,0 +1,87 @@
+<view class="message-page">
+  <!-- 顶部视频信息 -->
+  <view class="video-header">
+    <view class="video-info-card">
+      <view class="video-icon">🎬</view>
+      <view class="video-detail">
+        <text class="video-title">{{videoTitle || '视频'}}</text>
+        <text class="video-id">ID: {{videoId || '未知'}}</text>
+      </view>
+      <view class="video-badge">{{commentList.length}} 条评论</view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-number">{{commentList.length}}</text>
+      <text class="stat-label">全部评论</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-number">{{likeCount || 0}}</text>
+      <text class="stat-label">获赞</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-number">{{shareCount || 0}}</text>
+      <text class="stat-label">分享</text>
+    </view>
+  </view>
+
+  <!-- 评论区域 -->
+  <view class="comment-section">
+    <view class="section-header">
+      <text class="section-title">💬 精彩评论</text>
+      <text class="section-count">{{commentList.length}}条</text>
+    </view>
+
+    <view class="comment-list">
+      <!-- 有评论时循环显示 -->
+      <view class="comment-item" wx:for="{{commentList}}" wx:key="_id">
+        <image class="avatar" src="{{item.avatarUrl || 'https://picsum.photos/100/100?random=' + index}}" mode="aspectFill" />
+        <view class="comment-content">
+          <view class="comment-user">
+            <text class="nickname">{{item.nickName || '匿名用户'}}</text>
+            <text class="time">{{item.createTime || '刚刚'}}</text>
+          </view>
+          <text class="comment-text">{{item.text}}</text>
+          <view class="comment-actions">
+            <view class="action-btn" bindtap="likeComment" data-id="{{item._id}}">
+              <text class="action-icon">❤️</text>
+              <text class="action-count">{{item.likeCount || 0}}</text>
+            </view>
+            <view class="action-btn" bindtap="replyComment" data-id="{{item._id}}">
+              <text class="action-icon">💬</text>
+              <text class="action-count">回复</text>
+            </view>
+            <view wx:if="{{item.userId === currentUserId}}" class="action-btn delete-btn" bindtap="deleteComment" data-id="{{item._id}}">
+              <text class="action-icon">🗑️</text>
+              <text class="action-count">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{commentList.length === 0}}" class="empty-state">
+        <text class="empty-icon">💭</text>
+        <text class="empty-title">暂无评论</text>
+        <text class="empty-desc">快来抢沙发吧～</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部评论输入框 -->
+  <view class="bottom-input-area">
+    <form bindsubmit="submitComment" report-submit class="input-form">
+      <view class="input-wrapper">
+        <image class="input-avatar" src="{{userAvatar || 'https://picsum.photos/100/100?random=999'}}" mode="aspectFill" />
+        <input class="input-field" name="comment" placeholder="说点什么..." placeholder-class="input-placeholder" value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="submitComment" />
+        <button class="send-btn" form-type="submit" disabled="{{!commentText}}">
+          <text class="send-icon">➤</text>
+        </button>
+      </view>
+    </form>
+  </view>
+</view>

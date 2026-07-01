@@ -1,0 +1,260 @@
+/* ===== 页面容器 ===== */
+.message-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 140rpx;
+}
+
+/* ===== 顶部视频信息 ===== */
+.video-header {
+  padding: 20rpx 30rpx;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.video-info-card {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  backdrop-filter: blur(10px);
+}
+.video-icon {
+  font-size: 44rpx;
+  margin-right: 16rpx;
+}
+.video-detail {
+  flex: 1;
+}
+.video-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+.video-id {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.5);
+  display: block;
+  margin-top: 2rpx;
+}
+.video-badge {
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+/* ===== 统计栏 ===== */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 20rpx 0;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+.stat-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background: #eee;
+}
+
+/* ===== 评论区域 ===== */
+.comment-section {
+  margin: 0 30rpx;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+.section-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ===== 评论列表 ===== */
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.comment-item {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  border: 2rpx solid #f0f0f0;
+}
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+.comment-user {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 6rpx;
+}
+.nickname {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+.time {
+  font-size: 22rpx;
+  color: #bbb;
+}
+.comment-text {
+  font-size: 28rpx;
+  color: #444;
+  line-height: 1.6;
+  display: block;
+}
+
+/* ===== 评论操作按钮 ===== */
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 12rpx;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 30rpx;
+  background: #f5f5f5;
+}
+.action-icon {
+  font-size: 24rpx;
+}
+.action-count {
+  font-size: 20rpx;
+  color: #999;
+}
+.delete-btn {
+  background: #fff0f0;
+}
+.delete-btn .action-count {
+  color: #ff4d4f;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+  background: #fff;
+  border-radius: 20rpx;
+}
+.empty-icon {
+  font-size: 80rpx;
+}
+.empty-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-top: 20rpx;
+}
+.empty-desc {
+  font-size: 26rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}
+
+/* ===== 底部输入框 ===== */
+.bottom-input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+  z-index: 100;
+}
+.input-form {
+  width: 100%;
+}
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.input-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2rpx solid #f0f0f0;
+}
+.input-field {
+  flex: 1;
+  height: 64rpx;
+  background: #f0f0f0;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+.input-placeholder {
+  color: #bbb;
+  font-size: 26rpx;
+}
+.send-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #ff4d4f, #ff6b6b);
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.send-btn[disabled] {
+  opacity: 0.4;
+}
+.send-icon {
+  color: #fff;
+  font-size: 32rpx;
+  transform: rotate(-45deg);
+}

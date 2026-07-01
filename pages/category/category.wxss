@@ -1,0 +1,234 @@
+/* ===== 页面容器 ===== */
+.category-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 30rpx;
+}
+
+/* ===== 顶部标题 ===== */
+.page-header {
+  padding: 30rpx 30rpx 20rpx;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.page-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+.page-subtitle {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.6);
+  display: block;
+  margin-top: 6rpx;
+}
+
+/* ===== 轮播图 ===== */
+.banner-swiper {
+  height: 280rpx;
+  margin: 20rpx 30rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.12);
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+.banner-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30rpx 30rpx 20rpx;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+.banner-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+}
+.banner-desc {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* ===== 分类导航 ===== */
+.category-nav {
+  margin: 20rpx 30rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 16rpx 0;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.category-tabs {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  border-radius: 16rpx;
+  transition: all 0.3s;
+  min-width: 80rpx;
+}
+.tab-item .tab-icon {
+  font-size: 36rpx;
+}
+.tab-item .tab-name {
+  font-size: 22rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+.tab-item.active {
+  background: #ff4d4f;
+}
+.tab-item.active .tab-name {
+  color: #fff;
+}
+.tab-item.active .tab-icon {
+  color: #fff;
+}
+
+/* ===== 热度筛选 ===== */
+.filter-area {
+  margin: 20rpx 30rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.filter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.filter-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+.filter-value {
+  font-size: 26rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+.filter-tags {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+.filter-tags .tag {
+  padding: 6rpx 24rpx;
+  background: #f0f0f0;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+  color: #999;
+  transition: all 0.3s;
+}
+.filter-tags .tag.active {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+/* ===== 视频网格 ===== */
+.video-grid {
+  margin: 20rpx 30rpx;
+}
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.grid-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+.grid-more {
+  font-size: 24rpx;
+  color: #999;
+}
+.grid-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+.video-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+.video-card:active {
+  transform: scale(0.97);
+}
+.card-cover {
+  position: relative;
+  width: 100%;
+  height: 260rpx;
+  background: #f0f0f0;
+}
+.cover-img {
+  width: 100%;
+  height: 100%;
+}
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 60rpx;
+}
+.like-badge {
+  position: absolute;
+  bottom: 12rpx;
+  right: 12rpx;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+.card-info {
+  padding: 16rpx 18rpx;
+}
+.card-title {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-author {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* ===== 加载更多 ===== */
+.load-more {
+  text-align: center;
+  color: #ccc;
+  font-size: 24rpx;
+  padding: 30rpx 0;
+}

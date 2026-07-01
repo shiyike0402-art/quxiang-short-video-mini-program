@@ -1,0 +1,73 @@
+.my-favorites-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 20rpx 30rpx;
+}
+.header-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+.stats-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.stats-count {
+  font-size: 26rpx;
+  color: #999;
+}
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.favorite-item {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.favorite-cover {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+.favorite-info {
+  flex: 1;
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.favorite-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+.favorite-author {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+.empty-icon {
+  font-size: 80rpx;
+}
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-top: 16rpx;
+}
+.empty-hint {
+  font-size: 26rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}

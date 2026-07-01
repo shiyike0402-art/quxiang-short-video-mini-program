@@ -1,0 +1,98 @@
+<view class="profile-page">
+  <!-- ===== 顶部背景 ===== -->
+  <view class="header-bg">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <image class="user-avatar" 
+             src="{{userInfo.avatarUrl || 'https://picsum.photos/200/200?random=1'}}" 
+             mode="aspectFill" />
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickName || '未登录'}}</text>
+        <text class="user-id">ID: {{userInfo.openid || '******'}}</text>
+        <view class="user-badge" wx:if="{{userInfo.vip}}">🌟 VIP</view>
+      </view>
+      <view class="edit-btn" bindtap="editProfile">编辑资料</view>
+    </view>
+  </view>
+
+  <!-- ===== 统计数据 ===== -->
+  <view class="stats-grid">
+    <view class="stats-item" bindtap="goToWorks">
+      <text class="stats-number">{{videoCount || 0}}</text>
+      <text class="stats-label">作品</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item" bindtap="goToFans">
+      <text class="stats-number">{{fansCount || 0}}</text>
+      <text class="stats-label">粉丝</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item" bindtap="goToLikes">
+      <text class="stats-number">{{likeCount || 0}}</text>
+      <text class="stats-label">获赞</text>
+    </view>
+  </view>
+
+  <!-- ===== 功能菜单 ===== -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToWorks">
+      <view class="menu-left">
+        <text class="menu-icon">🎬</text>
+        <text class="menu-text">我的作品</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToLikes">
+      <view class="menu-left">
+        <text class="menu-icon">❤️</text>
+        <text class="menu-text">我的点赞</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToFans">
+      <view class="menu-left">
+        <text class="menu-icon">👥</text>
+        <text class="menu-text">我的粉丝</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToFavorites">
+      <view class="menu-left">
+        <text class="menu-icon">⭐</text>
+        <text class="menu-text">我的收藏</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ===== 作品展示 ===== -->
+  <view class="works-section">
+    <view class="section-header">
+      <text class="section-title">📹 最新作品</text>
+      <text class="section-more" bindtap="goToWorks">查看全部 ›</text>
+    </view>
+    
+    <view class="works-grid">
+      <view class="work-card" wx:for="{{worksList}}" wx:key="_id" bindtap="goToVideo" data-id="{{item._id}}">
+        <image class="work-cover" src="{{item.coverUrl || 'https://picsum.photos/400/300?random=' + index}}" mode="aspectFill" />
+        <view class="work-overlay">
+          <text class="work-play">▶</text>
+          <text class="work-like">❤️ {{item.likeNum || 0}}</text>
+        </view>
+        <text class="work-title">{{item.title || '无标题'}}</text>
+      </view>
+      <!-- 空状态 -->
+      <view wx:if="{{worksList.length === 0}}" class="empty-works">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">还没有发布作品</text>
+        <text class="empty-hint">去发布你的第一个视频吧</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 关于我们 ===== -->
+  <view class="about-section" bindtap="goToAbout">
+    <text class="about-text">📌 关于我们</text>
+    <text class="about-version">v1.0.0</text>
+  </view>
+</view>

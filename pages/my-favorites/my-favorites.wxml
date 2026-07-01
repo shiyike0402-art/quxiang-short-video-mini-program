@@ -1,0 +1,21 @@
+<view class="my-favorites-page">
+  <view class="header-stats">
+    <text class="stats-title">⭐ 我的收藏</text>
+    <text class="stats-count">共 {{favoritesList.length}} 个收藏</text>
+  </view>
+
+  <view class="favorites-list">
+    <view class="favorite-item" wx:for="{{favoritesList}}" wx:key="_id">
+      <image class="favorite-cover" src="{{item.coverUrl || 'https://picsum.photos/400/300?random=' + index}}" mode="aspectFill" />
+      <view class="favorite-info">
+        <text class="favorite-title">{{item.title || '无标题'}}</text>
+        <text class="favorite-author">@{{item.author || '匿名'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{favoritesList.length === 0}}" class="empty-state">
+      <text class="empty-icon">⭐</text>
+      <text class="empty-text">还没有收藏</text>
+      <text class="empty-hint">看到喜欢的视频就收藏吧</text>
+    </view>
+  </view>
+</view>

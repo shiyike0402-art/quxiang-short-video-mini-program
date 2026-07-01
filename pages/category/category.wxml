@@ -1,0 +1,72 @@
+<view class="category-page">
+  <!-- ===== 顶部标题 ===== -->
+  <view class="page-header">
+    <text class="page-title">🎯 发现精彩</text>
+    <text class="page-subtitle">探索你喜欢的视频</text>
+  </view>
+
+  <!-- ===== 轮播图 ===== -->
+  <swiper class="banner-swiper" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ff4d4f">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.imageUrl}}" mode="aspectFill" class="banner-img" />
+      <view class="banner-overlay">
+        <text class="banner-title">{{item.title}}</text>
+        <text class="banner-desc">{{item.desc}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- ===== 分类导航 ===== -->
+  <view class="category-nav">
+    <view class="category-tabs">
+      <view wx:for="{{categories}}" wx:key="value" 
+            class="tab-item {{activeCat === item.value ? 'active' : ''}}"
+            bindtap="switchCategory" 
+            data-cat="{{item.value}}">
+        <text class="tab-icon">{{item.icon}}</text>
+        <text class="tab-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 热度筛选滑块 ===== -->
+  <view class="filter-area">
+    <view class="filter-label">
+      <text class="filter-title">🔥 热度筛选</text>
+      <text class="filter-value">{{hotLevel}} 以上</text>
+    </view>
+    <slider min="0" max="100" value="{{hotLevel}}" bindchange="sliderChange" 
+            activeColor="#ff4d4f" backgroundColor="#e0e0e0" block-size="24" />
+    <view class="filter-tags">
+      <text class="tag {{hotLevel <= 20 ? 'active' : ''}}" bindtap="setHotLevel" data-level="0">全部</text>
+      <text class="tag {{hotLevel > 20 && hotLevel <= 40 ? 'active' : ''}}" bindtap="setHotLevel" data-level="30">🔥 一般</text>
+      <text class="tag {{hotLevel > 40 && hotLevel <= 70 ? 'active' : ''}}" bindtap="setHotLevel" data-level="50">🔥🔥 热门</text>
+      <text class="tag {{hotLevel > 70 ? 'active' : ''}}" bindtap="setHotLevel" data-level="80">🔥🔥🔥 爆款</text>
+    </view>
+  </view>
+
+  <!-- ===== 视频网格 ===== -->
+  <view class="video-grid">
+    <view class="grid-header">
+      <text class="grid-title">{{activeCatName || '全部'}} · {{catVideoList.length}}个视频</text>
+      <text class="grid-more" bindtap="loadMore">查看更多 →</text>
+    </view>
+    <view class="grid-list">
+      <view class="video-card" wx:for="{{catVideoList}}" wx:key="_id" 
+            bindtap="goVideoDetail" data-id="{{item._id}}">
+        <view class="card-cover">
+          <image src="{{item.coverUrl}}" mode="aspectFill" class="cover-img" />
+          <view class="play-icon">▶</view>
+          <view class="like-badge">❤ {{item.likeNum || 0}}</view>
+        </view>
+        <view class="card-info">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-author">@{{item.nickName || '匿名'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="load-more" wx:if="{{!hasMore && catVideoList.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+  </view>
+</view>

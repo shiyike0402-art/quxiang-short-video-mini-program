@@ -1,0 +1,28 @@
+<view class="my-works-page">
+  <!-- 顶部统计 -->
+  <view class="header-stats">
+    <text class="stats-title">📹 我的作品</text>
+    <text class="stats-count">共 {{worksList.length}} 个视频</text>
+  </view>
+
+  <!-- 作品列表 -->
+  <view class="works-list">
+    <view class="work-item" wx:for="{{worksList}}" wx:key="_id">
+      <image class="work-cover" src="{{item.coverUrl || 'https://picsum.photos/400/300?random=' + index}}" mode="aspectFill" />
+      <view class="work-info">
+        <text class="work-title">{{item.title || '无标题'}}</text>
+        <text class="work-desc">{{item.content || '暂无简介'}}</text>
+        <view class="work-stats">
+          <text class="work-like">❤️ {{item.likeNum || 0}}</text>
+          <text class="work-time">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="work-delete" bindtap="deleteWork" data-id="{{item._id}}">删除</view>
+    </view>
+    <view wx:if="{{worksList.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">还没有发布作品</text>
+      <text class="empty-hint">去发布你的第一个视频吧</text>
+    </view>
+  </view>
+</view>

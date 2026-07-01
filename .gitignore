@@ -1,0 +1,19 @@
+# 小程序工具缓存
+miniprogram_npm/
+node_modules/
+
+# 编辑器缓存
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# 本地私有配置（避免泄露自己的小程序appid）
+project.private.config.json
+
+# 打包/日志文件
+dist/
+build/
+*.log
+yarn-error.log

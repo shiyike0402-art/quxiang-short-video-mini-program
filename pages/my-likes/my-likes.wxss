@@ -1,0 +1,80 @@
+.my-likes-page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 20rpx 30rpx;
+}
+.header-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+.stats-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.stats-count {
+  font-size: 26rpx;
+  color: #999;
+}
+.likes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.like-item {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.like-cover {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+.like-info {
+  flex: 1;
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.like-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+.like-author {
+  font-size: 24rpx;
+  color: #999;
+}
+.like-stats {
+  display: flex;
+  gap: 20rpx;
+}
+.like-count {
+  font-size: 22rpx;
+  color: #ff4d4f;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+.empty-icon {
+  font-size: 80rpx;
+}
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-top: 16rpx;
+}
+.empty-hint {
+  font-size: 26rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}
